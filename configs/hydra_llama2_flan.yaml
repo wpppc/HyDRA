@@ -1,0 +1,39 @@
+output_dir: "outputs/llama2_hydra"
+
+model:
+  path: null  # FED_MODEL
+
+lora:
+  r: 8
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+
+subspace:
+  dim: 520000
+
+data:
+  root: null  # FED_DATA
+  num_clients: 8
+  cutoff_len: 512
+  train_on_inputs: false
+
+federated:
+  rounds: 20
+  client_fraction: 1.0
+
+train:
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  local_epochs: 5
+  lr: 2e-4
+  round_lr_schedule: "cosine"
+  lr_floor: 1e-6
+  reg_lambda: 0.01
+
+eval:
+  enabled: true
+  eval_every: 1
+  metric: "rouge1"
+  max_samples: 100
+  max_new_tokens: 50
