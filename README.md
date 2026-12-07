@@ -47,7 +47,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Provide a model and eight public NLP datasets formatted as instruction–response pairs following the FLAN approach, one task per client. Each client needs a training file named `client_<id>.json` and an evaluation file named `test_<id>.json`. Use IDs 0 through 7 in this order: sentiment analysis, natural language inference, text classification, commonsense reasoning, paraphrase detection, structure-to-text generation, multiple-choice question answering (OpenBookQA), and coreference resolution. The training script uses the legacy label `Reading Comprehension` for client 6 in its CSV output.
+Provide a model and eight public NLP datasets formatted as instruction–response pairs following the FLAN approach, one task per client. Each client needs a training file named `client_<id>.json` and an evaluation file named `test_<id>.json`. Use IDs 0 through 7 in this order: sentiment analysis, natural language inference, text classification, commonsense reasoning, paraphrase detection, structure-to-text generation, reading comprehension (RC), and coreference resolution.
 
 Each file contains a nonempty JSON array of input/output pairs. For example:
 
