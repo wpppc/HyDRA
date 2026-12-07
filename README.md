@@ -19,7 +19,7 @@ Two factorizations with the same upload produce the same server update and share
 
 ## Main results
 
-On eight FLAN clients with LLaMA2-7B, HyDRA gains **2.8 points** in final Task-Macro ROUGE-1 F1 over Fed-PLoRA while uploading **80.2% fewer parameters** per client per round.
+With LLaMA2-7B across eight task-specific clients, HyDRA gains **2.8 points** in final Task-Macro ROUGE-1 F1 over Fed-PLoRA while uploading **80.2% fewer parameters** per client per round.
 
 | Method | Best ↑ | Final ↑ | Last-5 ↑ | Drop ↓ |
 |:--|--:|--:|--:|--:|
@@ -47,7 +47,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Provide your own model and pre-partitioned FLAN data. Each client needs a training file named `client_<id>.json` and an evaluation file named `test_<id>.json`. Use IDs 0 through 7 in this order: sentiment analysis, natural language inference, text classification, commonsense reasoning, paraphrase detection, structure-to-text generation, reading comprehension, and coreference resolution.
+Provide a model and eight public NLP datasets formatted as instruction–response pairs following the FLAN approach, one task per client. Each client needs a training file named `client_<id>.json` and an evaluation file named `test_<id>.json`. Use IDs 0 through 7 in this order: sentiment analysis, natural language inference, text classification, commonsense reasoning, paraphrase detection, structure-to-text generation, multiple-choice question answering (OpenBookQA), and coreference resolution. The training script uses the legacy label `Reading Comprehension` for client 6 in its CSV output.
 
 Each file contains a nonempty JSON array of input/output pairs. For example:
 
